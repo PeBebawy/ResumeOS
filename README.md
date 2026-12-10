@@ -1,8 +1,24 @@
 # ResumeOS
 
-ResumeOS helps you decide which jobs to apply for and draft a CV using experience you can support. It runs from a terminal with Python 3.11 or newer. An optional Excel tracker helps you keep track of applications and follow-ups.
+ResumeOS helps you decide which jobs to apply for and draft a CV using experience you can support. Use the templates with an AI assistant, or run the local toolkit with Python 3.11 or newer. An optional Excel tracker helps you keep track of applications and follow-ups.
+
+## Tailor a CV with AI without Python
+
+1. **Prepare your information once.** Write down your roles, dates, education, and skills. Add examples of what you did and the results you can support. Plain-text notes work, or you can use the blank [Master Profile](templates/master-profile.json) and [Achievement Bank](templates/achievement-bank.json).
+2. **Add the job ad and choose a layout.** In your AI assistant, provide the ad text, your profile, your achievements, and one of the six [CV templates](templates/cv). Attach the files or paste their contents.
+3. **Copy the prompt below.** Review the draft against your records before sending it. For each new application, reuse your profile and achievements with the new job ad.
+
+```text
+Tailor my CV to this job ad using the supplied ResumeOS template, profile, and achievement bank. Put the most relevant experience first and use the employer's terminology where it accurately describes my work. Follow the template's section order and write the CV in Markdown.
+
+Use only facts supported by my profile and achievement bank. Keep employment, projects, and volunteering clearly labeled. Flag requirements I lack evidence for. Give me the CV draft first, then a short list of claims or details to verify before I send it.
+```
+
+Keep personal files in your own workspace. Share only the information the AI assistant needs for the draft, and add your contact details to your local copy if you prefer. See the [private career assistant instructions](docs/project-instructions.md) for using AI across the wider application workflow.
 
 ## How it works
+
+The local Python toolkit follows these steps.
 
 1. **Enter your information.** The Master Profile holds your experience and education. The Achievement Bank holds specific examples of what you did and the skills you used. Your preferences describe the jobs you want.
 2. **Add a job ad.** Save the role, requirements, and other details in a structured text file (JSON). ResumeOS compares those details with your preferences and evidence, then explains the score.
