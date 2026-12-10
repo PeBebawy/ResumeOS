@@ -1,6 +1,98 @@
 # Onboarding
 
-## Set up the workspace
+## Worked example from job ad to CV
+
+Open PowerShell or another terminal in the folder containing `README.md`. These commands use the included fictional files. You can try them before creating your own workspace.
+
+### 1. Read the job ad
+
+> **Library Program Coordinator · Fictional Lantern Library**
+>
+> We're hiring for a permanent, on-site role in Example City. You'll schedule workshops, plan for accessible participation, and keep workshop records. Experience with event scheduling and accessibility planning is required. Record keeping is preferred.
+
+### 2. Turn the ad into a job record
+
+ResumeOS reads job details from JSON. [The example job file](../examples/job.synthetic.json) contains the record below, along with a placeholder link and a fictional posting observation for the watch demo.
+
+```json
+{
+  "id": "fictional-001",
+  "title": "Library Program Coordinator",
+  "employer": "Fictional Lantern Library",
+  "location": "Example City",
+  "arrangement": "onsite",
+  "employment": "permanent",
+  "required_skills": ["event scheduling", "accessibility planning"],
+  "preferred_skills": ["record keeping"]
+}
+```
+
+Give each ad an ID so you can find it again. Keep required and preferred skills separate because they carry different weights. Leave out pay when the ad gives no range. The example file also includes sample ratings for scope, growth, and interest. Those describe the candidate's view of the opportunity.
+
+### 3. See how the role ranks
+
+The [sample profile](../examples/profile.synthetic.json) lists work as a workshop assistant and a separate toolkit project. The [sample achievement bank](../examples/achievements.synthetic.json) records workshop scheduling and record keeping as employment evidence and accessibility planning as project evidence.
+
+```sh
+python -B -m resumeos rank --profile examples/profile.synthetic.json --evidence examples/achievements.synthetic.json --jobs examples/jobs.synthetic.json --preferences config/preferences.example.json --as-of 2030-01-15
+```
+
+`rank` compares a list of jobs. Look for ID `fictional-001` in the output. The fixed date makes the example repeatable. The list includes an intentional duplicate to demonstrate how the watch workflow handles repeat listings.
+
+| Result | What it means in this example |
+| --- | --- |
+| Candidate fit · 75/100 | The bank supports both required skills and the preferred skill. Required skills carry more weight. |
+| Opportunity value · 73.33/100 | It averages the three sample opportunity ratings. The ad leaves salary unspecified. |
+| Application priority · 74.42/100 | It combines fit and opportunity value using the default preference weights. |
+| Eligibility · PASS | The job meets the configured checks for this example. |
+
+### 4. Generate the CV draft
+
+For a CV, pass the single job record using `--job`. The chronological layout puts employment history ahead of projects. This command prints the draft in the terminal.
+
+```sh
+python -B -m resumeos cv --profile examples/profile.synthetic.json --evidence examples/achievements.synthetic.json --job examples/job.synthetic.json --template chronological
+```
+
+```markdown
+# Sample Candidate
+
+Community programs
+
+candidate@example.invalid
+
+## Profile
+
+Experience organizing community workshops and building practical planning guides.
+
+## Employment history
+
+### Workshop Assistant · Fictional Window Studio · 2027–2028
+
+Employment
+
+- Coordinated scheduling for six sample workshops and documented room assignments.
+
+## Projects and other experience
+
+### Neighborhood Workshop Toolkit · 2029
+
+Project
+
+- Built a sample checklist for step-free arrival and accessible handouts.
+
+## Education
+
+- Certificate in Community Facilitation, Fictional Example Institute
+
+## Skills
+
+event scheduling, record keeping, accessibility planning
+```
+
+The scheduling and accessibility bullets come from the achievement bank. The CV labels the toolkit as a project to preserve where that experience came from. For your own CV, save the draft in your private folder and review the claims, dates, and contact details before sending it.
+
+## Set up your own workspace
 
 1. Install Python 3.11 or newer and open a terminal in the extracted ResumeOS folder. Run `python -B -m resumeos --help` to check that the commands are available.
 2. Run `python -B -m resumeos init`. This creates a fresh `private` folder with blank inputs and a tracker. To store the workspace elsewhere, pass a new path to `init`. Use explicit `--profile`, `--evidence`, and `--preferences` paths with subsequent commands when you choose a different location.

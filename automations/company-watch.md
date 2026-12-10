@@ -18,4 +18,10 @@ Return a JSON array of job records in the [ResumeOS input format](../docs/input-
 
 Preserve stable IDs across runs and group duplicates by employer plus requisition ID or direct link. Include a current observation for a previously seen role if its status changed. Summarize which employer sites were checked and which were inaccessible. Keep candidate evidence, private tracker data, and application drafts out of the scheduler report.
 
-Save the collected JSON in the private workspace. Run `resumeos watch` locally with the candidate's preferences and optional seen IDs. Review the report and update the tracker after deciding what to pursue.
+Save the returned job array as `private/jobs.json`. From the ResumeOS folder, run the following command using your local preferences and the job IDs in `private/seen.json`.
+
+```sh
+python -B -m resumeos watch --jobs private/jobs.json --seen private/seen.json
+```
+
+The scheduler checks job pages. The local command reviews its recorded observations, ranks verified roles, and reports what was held. Use the report to decide which roles to pursue and then update the tracker.
