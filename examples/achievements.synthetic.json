@@ -1,0 +1,36 @@
+[
+  {
+    "id": "e-demo-01",
+    "experience_id": "exp-demo-01",
+    "statement": "Coordinated scheduling for six sample workshops and documented room assignments.",
+    "skills": [
+      "event scheduling",
+      "record keeping"
+    ],
+    "level": "E2",
+    "situation": "A series of workshop sessions shared two rooms.",
+    "task": "Prepare a workable schedule for the series.",
+    "action": "Collected availability and assigned time slots using a shared calendar.",
+    "result": "All six sessions had assigned rooms before registration opened."
+  },
+  {
+    "id": "e-demo-02",
+    "experience_id": "exp-demo-02",
+    "statement": "Built a sample checklist for step-free arrival and accessible handouts.",
+    "skills": [
+      "accessibility planning"
+    ],
+    "level": "E3",
+    "action": "Drafted a checklist for review.",
+    "result": "Produced a reusable planning checklist."
+  },
+  {
+    "id": "e-demo-03",
+    "experience_id": "exp-demo-02",
+    "statement": "Explored possible inventory categories in an unfinished exercise.",
+    "skills": [
+      "inventory design"
+    ],
+    "level": "E4"
+  }
+]

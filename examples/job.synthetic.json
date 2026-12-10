@@ -1,0 +1,27 @@
+{
+  "id": "fictional-001",
+  "title": "Library Program Coordinator",
+  "employer": "Fictional Lantern Library",
+  "location": "Example City",
+  "arrangement": "onsite",
+  "employment": "permanent",
+  "required_skills": [
+    "event scheduling",
+    "accessibility planning"
+  ],
+  "preferred_skills": [
+    "record keeping"
+  ],
+  "opportunity": {
+    "scope": 75,
+    "growth": 55,
+    "interest": 90
+  },
+  "url": "https://careers.example.invalid/roles/fictional-001",
+  "requisition_id": "DEMO-01",
+  "posting": {
+    "status": "open",
+    "checked_on": "2030-01-15",
+    "source_url": "https://careers.example.invalid/roles/fictional-001"
+  }
+}

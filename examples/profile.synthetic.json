@@ -1,0 +1,27 @@
+{
+  "name": "Sample Candidate",
+  "contact": [
+    "candidate@example.invalid"
+  ],
+  "headline": "Community programs",
+  "summary": "Experience organizing community workshops and building practical planning guides.",
+  "target": "Community program coordination",
+  "experience": [
+    {
+      "id": "exp-demo-01",
+      "title": "Workshop Assistant",
+      "organization": "Fictional Window Studio",
+      "period": "2027–2028",
+      "context": "employment"
+    },
+    {
+      "id": "exp-demo-02",
+      "title": "Neighborhood Workshop Toolkit",
+      "period": "2029",
+      "context": "project"
+    }
+  ],
+  "education": [
+    "Certificate in Community Facilitation, Fictional Example Institute"
+  ]
+}

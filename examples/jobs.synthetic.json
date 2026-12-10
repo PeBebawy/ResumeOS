@@ -1,0 +1,90 @@
+[
+  {
+    "id": "fictional-001",
+    "title": "Library Program Coordinator",
+    "employer": "Fictional Lantern Library",
+    "location": "Example City",
+    "arrangement": "onsite",
+    "employment": "permanent",
+    "required_skills": [
+      "event scheduling",
+      "accessibility planning"
+    ],
+    "preferred_skills": [
+      "record keeping"
+    ],
+    "opportunity": {
+      "scope": 75,
+      "growth": 55,
+      "interest": 90
+    },
+    "url": "https://careers.example.invalid/roles/fictional-001",
+    "requisition_id": "DEMO-01",
+    "posting": {
+      "status": "open",
+      "checked_on": "2030-01-15",
+      "source_url": "https://careers.example.invalid/roles/fictional-001"
+    }
+  },
+  {
+    "id": "fictional-001-copy",
+    "title": "Library Program Coordinator",
+    "employer": "Fictional Lantern Library",
+    "location": "Example City",
+    "arrangement": "onsite",
+    "employment": "permanent",
+    "required_skills": [
+      "event scheduling",
+      "accessibility planning"
+    ],
+    "preferred_skills": [
+      "record keeping"
+    ],
+    "opportunity": {
+      "scope": 75,
+      "growth": 55,
+      "interest": 90
+    },
+    "url": "https://careers.example.invalid/roles/fictional-001?utm_source=synthetic",
+    "requisition_id": "DEMO-01",
+    "posting": {
+      "status": "open",
+      "checked_on": "2030-01-15",
+      "source_url": "https://careers.example.invalid/roles/fictional-001"
+    }
+  },
+  {
+    "id": "fictional-002",
+    "title": "Collection Project Assistant",
+    "employer": "Fictional Lantern Library",
+    "employment": "contract",
+    "required_skills": [
+      "record keeping",
+      "inventory design"
+    ],
+    "opportunity": {
+      "scope": 60,
+      "growth": 70
+    },
+    "url": "https://careers.example.invalid/roles/fictional-002",
+    "posting": {
+      "status": "unknown",
+      "checked_on": "2030-01-15",
+      "source_url": "https://careers.example.invalid/roles/fictional-002"
+    }
+  },
+  {
+    "id": "fictional-003",
+    "title": "Workshop Volunteer Coordinator",
+    "employer": "Fictional Paper Museum",
+    "required_skills": [
+      "accessibility planning"
+    ],
+    "url": "https://careers.example.invalid/roles/fictional-003",
+    "posting": {
+      "status": "open",
+      "checked_on": "2030-01-08",
+      "source_url": "https://careers.example.invalid/roles/fictional-003"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "allowed_employment": [],
+  "allowed_arrangements": [],
+  "allowed_locations": [],
+  "minimum_salary": null,
+  "target_salary": null,
+  "fit_weight": 0.65,
+  "required_weight": 0.8,
+  "opportunity_weights": {
+    "scope": 1,
+    "growth": 1,
+    "interest": 1,
+    "compensation": 1
+  }
+}
