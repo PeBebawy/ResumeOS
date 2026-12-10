@@ -1,6 +1,13 @@
 # ResumeOS
 
-ResumeOS helps you decide which jobs to apply for and draft a CV using experience you can support. Use the templates with an AI assistant, or run the local toolkit with Python 3.11 or newer. An optional Excel tracker helps you keep track of applications and follow-ups.
+ResumeOS helps you record your experience once and reuse it across job applications. Use the templates with your own AI assistant, or run the local toolkit with Python 3.11 or newer.
+
+## What you get with ResumeOS
+
+- **Decide which jobs are worth your time.** Rank roles against your skills and preferences. See what fits and which requirements you still need to check.
+- **Tailor a CV to each job.** Choose from six templates and use the copy-paste prompt with your own AI assistant. This workflow requires no Python.
+- **Prepare cover letters and interview answers from the same evidence.** Reuse documented examples of what you did and the results you achieved.
+- **Stay on top of applications.** Record deadlines, statuses, and follow-ups in the blank Excel tracker.
 
 ## Tailor a CV with AI without Python
 
