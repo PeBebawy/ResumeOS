@@ -1,0 +1,41 @@
+name: Publish ResumeOS 1.1.0
+on:
+  push:
+    branches: [release/resumeos-1.1.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'PeBebawy/ResumeOS' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and verify the reviewed source
+        run: |
+          set -eu
+          git init -q
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" 2d1cc7c156530970e609e18e52ff10c0fe833c1d
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "2d1cc7c156530970e609e18e52ff10c0fe833c1d"
+          python3 -B -m unittest discover -s tests
+          python3 -B -m resumeos.privacy pack . ResumeOS-v1.1.0.zip
+          echo '1440227157bd924d2b9e3f9c34748474e40db4edbd55839b51e636f90fe8f2fc  ResumeOS-v1.1.0.zip' | sha256sum --check
+      - name: Publish the verified archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create v1.1.0 ResumeOS-v1.1.0.zip --repo "$GITHUB_REPOSITORY" \
+            --target 2d1cc7c156530970e609e18e52ff10c0fe833c1d --latest \
+            --title "ResumeOS v1.1.0 – Smarter Job Ranking & Privacy Controls" \
+            --notes-file - <<'NOTES'
+          ## What's new
+          - Evaluate V25 decisions using configurable thresholds, salary ranges and qualification checks.
+          - Check application routes and identify previously reviewed jobs in strict watch mode.
+          - Scan staged files for private information before committing.
+
+          ## Getting started
+          Download ResumeOS-v1.1.0.zip, extract it and follow README.md. Python 3.11 or later is required for the local toolkit. The archive includes fictional examples and a blank tracker.
+
+          All 37 automated tests passed and the release checker verified 37 files.
+          NOTES
