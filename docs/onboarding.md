@@ -1,5 +1,7 @@
 # Onboarding
 
+For chat, open [the one-file guide](../ResumeOS_AI_Assistant.md), attach it to a new conversation and say **Start ResumeOS**. The steps below are only for the optional Python toolkit.
+
 ## Worked example from job ad to CV
 
 Open PowerShell or another terminal in the folder containing `README.md`. These commands use the included fictional files. You can try them before creating your own workspace.

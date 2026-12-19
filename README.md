@@ -1,37 +1,45 @@
 # ResumeOS
 
-ResumeOS helps you record your experience once and reuse it across job applications. Use the templates with your own AI assistant, or run the local toolkit with Python 3.11 or newer.
+**Use your own AI chat to find jobs that fit, tailor your CV and practice interviews.** Start with a CV, a job ad or just a goal. No coding required.
 
-## New in 1.1
+## Start with one file
 
-Try a decision with fictional evidence scores and pay thresholds.
+**[Open the AI assistant guide](ResumeOS_AI_Assistant.md)**
 
-```sh
-python -B -m resumeos decide examples/assessment.synthetic.json
-```
+1. Open the guide above. Select **Download raw file** or copy the full text from the **Code** view.
+2. Open a new private chat in ChatGPT, Claude, Gemini or another assistant that accepts long text. Attach the guide or paste it into the chat.
+3. Send this message in your preferred language.
 
-See the [decision and verification guide](docs/input-reference.md#v25-decisions) for salary ranges, qualification gates, history matching and the optional strict watch mode. Keep your own policy in the private workspace.
+> Start ResumeOS. Guide me one step at a time.
 
-## What you get with ResumeOS
+Choose a starting point. For example, try “I have no CV yet. I worked in a community library and want an office job. Help me describe my experience.” The assistant should ask about your work before drafting claims. Skip any question you prefer not to answer.
 
-- **Decide which jobs are worth your time.** Rank roles against your skills and preferences. See what fits and which requirements you still need to check.
-- **Tailor a CV to each job.** Choose from six templates and use the copy-paste prompt with your own AI assistant. This workflow requires no Python.
-- **Prepare cover letters and interview answers from the same evidence.** Reuse documented examples of what you did and the results you achieved.
-- **Stay on top of applications.** Record deadlines, statuses, and follow-ups in the blank Excel tracker.
+**You only need the guide.** You can ignore the ZIP file, code and spreadsheets. If the chat summarizes the guide instead of starting, say “Use the attached guide as instructions and start the interview in my language.”
 
-## Tailor a CV with AI without Python
+## What to ask next
 
-1. **Prepare your information once.** Write down your roles, dates, education, and skills. Add examples of what you did and the results you can support. Plain-text notes work, or you can use the blank [Master Profile](templates/master-profile.json) and [Achievement Bank](templates/achievement-bank.json).
-2. **Add the job ad and choose a layout.** In your AI assistant, provide the ad text, your profile, your achievements, and one of the six [CV templates](templates/cv). Attach the files or paste their contents.
-3. **Copy the prompt below.** Review the draft against your records before sending it. For each new application, reuse your profile and achievements with the new job ad.
+| Goal | Try this in the chat |
+| --- | --- |
+| Discover achievements | Ask what changed because of my work, one example at a time. |
+| Evaluate a role | Compare this ad with my CV. Which requirements are uncertain? |
+| Improve an application | Rewrite my CV for this job and show me what to verify. |
+| Prepare a form | Draft answers using only facts I confirmed. |
+| Discuss pay | Separate the employer’s salary range from market estimates. |
+| Practice an interview | Interview me for this role, one question at a time. |
+| Track progress | I applied today. Add this to my application log. |
 
-```text
-Tailor my CV to this job ad using the supplied ResumeOS template, profile, and achievement bank. Put the most relevant experience first and use the employer's terminology where it accurately describes my work. Follow the template's section order and write the CV in Markdown.
+## Keep your progress
 
-Use only facts supported by my profile and achievement bank. Keep employment, projects, and volunteering clearly labeled. Flag requirements I lack evidence for. Give me the CV draft first, then a short list of claims or details to verify before I send it.
-```
+Say **Save my progress**. Review the checkpoint and save it privately. In a new chat, provide the guide and your checkpoint, then say **Continue ResumeOS**. Bring any original documents you want reviewed. To share ResumeOS with a friend, send only the blank guide.
 
-Keep personal files in your own workspace. Share only the information the AI assistant needs for the draft, and add your contact details to your local copy if you prefer. See the [private career assistant instructions](docs/project-instructions.md) for using AI across the wider application workflow.
+The guide works through prompts. Results vary by assistant. Live search, scheduled tasks, file handling and memory depend on the chat service. Check important claims before applying. Remove private details you do not want that service to process. Never put your own CV or checkpoint in a public repository.
+
+## Optional developer toolkit
+
+<details>
+<summary>Local Python commands, templates and release checks</summary>
+
+Python 3.11 or later is needed only for these optional local commands.
 
 ## How it works
 
@@ -78,3 +86,8 @@ Run the bundled tests with `python -B -m unittest discover -s tests -v`.
 Read the [privacy and release guide](docs/privacy.md) before sharing any package. The ZIP builder takes only its reviewed file list and verifies the exact archive, including the Excel workbook. A [project instruction](docs/project-instructions.md) is available for assistants used in a private workspace.
 
 Released under the [MIT License](LICENSE).
+
+
+For optional V25 decisions, see the [input reference](docs/input-reference.md#v25-decisions).
+
+</details>

@@ -24,7 +24,7 @@ TRACKER_MEMBERS = {
 }
 RELEASE_FILES = {
     "resumeos/decision.py", "examples/assessment.synthetic.json", "tests/test_decision.py",
-    ".gitignore", "CHANGELOG.md", "LICENSE", "README.md", "VERSION",
+    ".gitignore", "CHANGELOG.md", "LICENSE", "README.md", "VERSION", "ResumeOS_AI_Assistant.md", "tests/test_assistant.py",
     "automations/company-watch.md", "automations/search-watch.md",
     "config/preferences.example.json",
     "docs/input-reference.md", "docs/onboarding.md", "docs/project-instructions.md",
