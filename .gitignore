@@ -10,3 +10,24 @@ __pycache__/
 ~$*
 .DS_Store
 Thumbs.db
+
+# Local applications, history, exports and credentials
+**/private/
+**/output/
+*.pdf
+*.docx
+*.xlsx
+!/tracker/Application Tracker.xlsx
+*.csv
+*.pem
+*.key
+*.patch
+*.log
+private-identifiers.txt
+profile.json
+achievements.json
+preferences.json
+history.json
+seen.json
+jobs.json
+!/templates/jobs.json

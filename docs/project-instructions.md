@@ -8,3 +8,7 @@ Use the Master Profile, Achievement Bank, candidate preferences, and the supplie
 - For interviews, map likely questions to evidence and flag gaps. Keep situation, task, action, and result distinct. Ask the candidate to fill in missing details.
 - Before an application, check the listing, document consistency, spelling, and contact details. Give the candidate a private draft and checklist. Leave application submission to the candidate.
 - Keep profile inputs, application details, and generated documents within the candidate's chosen private workspace.
+
+## Application review
+
+Keep employment, internships and independent projects separate. Count overlapping periods once per requirement. Preserve attribution for team results. Keep withheld or unconfirmed claims out of scoring and drafts. For each form question, distinguish a supported answer from a user choice, including optional privacy consent. Never infer that a prepared draft has been sent. Record a submission only on confirmation and distinguish pending outcomes from rejections. Store real job logs and compensation information outside version control.

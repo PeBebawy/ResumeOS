@@ -17,6 +17,8 @@ def parser():
     init = commands.add_parser("init", help="Create a new private workspace with blank inputs.")
     init.add_argument("directory", nargs="?", type=Path, default=Path("private"))
 
+    review = commands.add_parser("decide", help="Evaluate a V25 assessment and its gates.")
+    review.add_argument("assessment")
     helpers = {
         "rank": "Score job records and explain their rank.",
         "watch": "Report fresh, individually confirmed postings from collected records.",
@@ -40,6 +42,8 @@ def parser():
             cmd.add_argument("--template", choices=model.TEMPLATES, default="chronological")
         if name == "watch":
             cmd.add_argument("--max-age", type=int, default=2)
+            cmd.add_argument("--strict", action="store_true", help="Require a second check and an application route.")
+            cmd.add_argument("--history", help="Prior jobs as a JSON array, matched by ID, URL or employer and requisition.")
             cmd.add_argument("--seen", help="Optional JSON array of already tracked job IDs.")
         if name == "qa":
             cmd.add_argument("--kind", choices=("cv", "letter"), required=True)
@@ -65,6 +69,9 @@ def run(args):
     if args.command == "init":
         init_workspace(args.directory)
         return "Created a workspace with blank inputs and an application tracker.\n", 0
+    if args.command == "decide":
+        from .decision import decide
+        return json.dumps(decide(model.read_json(args.assessment)), indent=2) + "\n", 0
     person = model.profile(model.read_json(args.profile))
     evidence = model.bank(model.read_json(args.evidence), person)
     if args.command in ("rank", "watch"):
@@ -73,7 +80,9 @@ def run(args):
         as_of = model.iso_date(args.as_of, "As-of date") if args.as_of else date.today()
         if args.command == "watch":
             seen = model.terms(model.read_json(args.seen), "Seen IDs") if args.seen else []
-            result = ranking.watch(roles, prefs, evidence, as_of, args.max_age, seen)
+            history = model.array(model.read_json(args.history), "History") if args.history else []
+            result = ranking.watch(roles, prefs, evidence, as_of, args.max_age, seen,
+                                   strict=args.strict, history=history)
         else:
             result = ranking.rank(roles, prefs, evidence, as_of)
         return json.dumps(result, indent=2, ensure_ascii=False) + "\n", 0
@@ -95,7 +104,9 @@ def main():
     try:
         output, status = run(args)
         if getattr(args, "out", None):
-            with args.out.open("x", encoding="utf-8", newline="\n") as file:
+            import os
+            fd = os.open(args.out, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as file:
                 file.write(output)
         else:
             sys.stdout.write(output)

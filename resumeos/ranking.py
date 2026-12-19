@@ -176,9 +176,35 @@ def verification(role, as_of, max_age):
     return None
 
 
-def watch(roles, prefs, evidence, as_of, max_age=2, seen=()):
+def route_issue(role, as_of, max_age):
+    obs = role["posting"]
+    route = obs.get("application", {})
+    if not obs.get("first_check"):
+        return "Missing first check."
+    first = iso_date(obs["first_check"], "First check")
+    if not 0 <= (as_of-first).days <= max_age or first.isoformat() > obs["checked_on"]:
+        return "Invalid first check date."
+    if route.get("kind") not in ("form", "alternative") or not route.get("matching"):
+        return "Application route unverified."
+    return None
+
+
+def watch(roles, prefs, evidence, as_of, max_age=2, seen=(), *, strict=False, history=()):
     require(0 <= max_age <= 365, "Watch max age must be 0 to 365 days.")
     seen_ids = set(seen)
+    from .model import fields, line, public_url
+    prior = set()
+    for entry in history:
+        fields(entry, "id employer requisition_id url", "History entry")
+        if "id" in entry:
+            seen_ids.add(line(entry["id"], "History.id").strip())
+        if "url" in entry:
+            public_url(entry["url"], "History.url")
+        if "requisition_id" in entry:
+            line(entry.get("employer"), "History.employer")
+            line(entry["requisition_id"], "History.requisition_id")
+        require("id" in entry or posting_keys(entry), "Missing history key.")
+        prior.update(posting_keys(entry))
     ranked = rank(roles, prefs, evidence, as_of)
     scores = {row["id"]: row for row in ranked}
     included, held = set(), []
@@ -189,10 +215,11 @@ def watch(roles, prefs, evidence, as_of, max_age=2, seen=()):
         latest = max(stamp(role) for role in group)
         current = [role for role in group if stamp(role) == latest]
         # Same-day conflicting reports are held until reviewed.
-        state = {verification(role, as_of, max_age) for role in current}
+        state = {verification(role, as_of, max_age) or
+                 (route_issue(role, as_of, max_age) if strict else None) for role in current}
         role = min(current, key=lambda item: item["id"].strip())
         role_id = role["id"].strip()
-        if any(item["id"].strip() in seen_ids for item in group):
+        if any(item["id"].strip() in seen_ids or prior & posting_keys(item) for item in group):
             issue = "Already tracked."
         elif len(state) > 1:
             issue = "Conflicting observations need review."
@@ -202,6 +229,8 @@ def watch(roles, prefs, evidence, as_of, max_age=2, seen=()):
         if issue:
             held.append({"id": role_id, "duplicate_ids": aliases, "reason": issue})
         else:
+            if strict:
+                scores[role_id]["application"] = role["posting"]["application"]
             included.add(role_id)
             scores[role_id]["duplicate_ids"] = aliases
             scores[role_id]["checked_on"] = role["posting"]["checked_on"]

@@ -127,7 +127,16 @@ def job(item):
         bounded(rating, 0, 100, f"Job.opportunity.{key}")
     if item.get("posting") is not None:
         posting = item["posting"]
-        fields(posting, "status checked_on source_url", "Job.posting")
+        fields(posting, "status checked_on source_url first_check application", "Job.posting")
+        if "first_check" in posting:
+            iso_date(posting["first_check"], "Job.posting.first_check")
+        if "application" in posting:
+            route = posting["application"]
+            fields(route, "kind url matching", "Application")
+            require(route.get("kind") in ("form", "alternative", "blocked"), "Invalid route.")
+            require(type(route.get("matching")) is bool, "Expected matching flag.")
+            if route["kind"] == "form" or "url" in route:
+                public_url(route.get("url"), "Application.url")
         require(posting.get("status") in ("open", "closed", "unknown"), "Invalid posting status.")
         iso_date(posting.get("checked_on"), "Job.posting.checked_on")
         public_url(posting.get("source_url"), "Job.posting.source_url")

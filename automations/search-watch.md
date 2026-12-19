@@ -20,7 +20,15 @@ Preserve stable IDs and use employer plus requisition ID or canonical URL for du
 Save the returned job array as `private/jobs.json`. From the ResumeOS folder, run the following command using your local preferences and the job IDs in `private/seen.json`.
 
 ```sh
-python -B -m resumeos watch --jobs private/jobs.json --seen private/seen.json
+python -B -m resumeos watch --jobs private/jobs.json --seen private/seen.json --strict
 ```
 
 The scheduler searches the web and checks posting pages. The local command ranks the roles from the observations you saved. Use the report to review the roles before applying.
+
+## Verification and coverage
+
+Before searching, read the approved private profile, policy, evidence and history. Report versions and counts from successful reads only. If primary files fail, try the approved private backup, flag missing coverage and withhold recommendations when prerequisites are missing. Never copy a real candidate into a public template.
+
+For each eligible employer, report checks attempted, pages actually reviewed, exclusions, duplicates and inaccessible pages. Keep incomplete coverage separate from a verified zero. Open each posting twice, including immediately before reporting. Confirm the final address, title, employer, location, deadline and job ID. Follow Apply to the matching form or confirm an explicit alternative. Exclude closed, missing, expired, redirected-to-list and blocked pages. Do not log in or submit. Record first_check and application inside posting as described in the input reference. Link every published title to the verified direct posting. Include a separate form link only when stable and free of private tokens.
+
+Compare against prior applications, reviewed jobs and uploads using stable IDs and canonical URLs. Check reposts and aliases manually. If using V25, evaluate all gates and both endpoints before rounding and cross-check priority against fit and value. Keep estimated pay separate. Return a coverage report even when no new roles qualify.

@@ -1,0 +1,7 @@
+{
+  "A": [75, 85], "B": 80, "C": 90, "conditions": 100,
+  "gates": {"employer": "PASS", "posting": "PASS", "location": "PASS",
+            "employment": "PASS", "qualifications": "PASS"},
+  "pay": {"confirmed": [5000, 5500]},
+  "policy": {"fit": [60, 75], "salary": [4000, 5000], "offset": 3000, "scale": 80000}
+}

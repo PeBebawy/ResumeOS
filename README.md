@@ -2,6 +2,16 @@
 
 ResumeOS helps you record your experience once and reuse it across job applications. Use the templates with your own AI assistant, or run the local toolkit with Python 3.11 or newer.
 
+## New in 1.1
+
+Try a decision with fictional evidence scores and pay thresholds.
+
+```sh
+python -B -m resumeos decide examples/assessment.synthetic.json
+```
+
+See the [decision and verification guide](docs/input-reference.md#v25-decisions) for salary ranges, qualification gates, history matching and the optional strict watch mode. Keep your own policy in the private workspace.
+
 ## What you get with ResumeOS
 
 - **Decide which jobs are worth your time.** Rank roles against your skills and preferences. See what fits and which requirements you still need to check.

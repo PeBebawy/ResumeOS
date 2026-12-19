@@ -23,6 +23,7 @@ TRACKER_MEMBERS = {
     "xl/worksheets/_rels/sheet1.xml.rels", "xl/tables/table1.xml",
 }
 RELEASE_FILES = {
+    "resumeos/decision.py", "examples/assessment.synthetic.json", "tests/test_decision.py",
     ".gitignore", "CHANGELOG.md", "LICENSE", "README.md", "VERSION",
     "automations/company-watch.md", "automations/search-watch.md",
     "config/preferences.example.json",
@@ -46,6 +47,8 @@ SUSPECTS = {
     "web URL": re.compile(r"https?://([a-z0-9][a-z0-9.-]*\.[a-z]{2,})", re.I),
     "local user path": re.compile(r"(?:[a-z]:[\\/]+Users[\\/]|/(?:home|Users)/)\S+", re.I),
     "international phone": re.compile(r"(?<![\w+])\+\d(?:[\s().-]*\d){7,14}(?!\d)"),
+    "workspace reference": re.compile(r"(?:libfile_|file_)[a-f0-9]{24,}|/workspace[/]scratch/", re.I),
+    "social profile": re.compile(r"(?:linkedin[.]com/in/|github[.]com/)[a-z0-9_-]+", re.I),
     "credential": re.compile(r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|"
                              r"gh[pousr]_[A-Za-z0-9]{24,}|sk-[A-Za-z0-9_-]{20,}|"
                              r"AKIA[A-Z0-9]{16})"),
@@ -80,7 +83,9 @@ def scan_text(data, label, denylist=(), xml=False):
                 if synthetic_host(host) or (xml and kind == "web URL" and host in SCHEMA_HOSTS):
                     continue
             raise PrivacyError(f"{label}: possible {kind}.")
-    folded = text.casefold()
+    from urllib.parse import unquote
+    folded = unicodedata.normalize("NFKC", unquote(text)).casefold()
+    folded = "".join(c for c in folded if unicodedata.category(c) != "Cf")
     for term in denylist:
         if unicodedata.normalize("NFKC", term).casefold() in folded:
             raise PrivacyError(f"{label}: a local denylist term matched.")
@@ -170,10 +175,39 @@ def verify(data, denylist=()):
     return len(entries)
 
 
+def scan_index(denylist=()):
+    """Review staged bytes, even if a different working copy passes."""
+    import subprocess
+
+    def git(*args):
+        return subprocess.run(["git", *args], check=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL).stdout
+
+    try:
+        index = git("ls-files", "--stage", "-z", "--full-name")
+        entries = {}
+        for record in index.split(b"\0"):
+            if not record:
+                continue
+            info, raw_path = record.split(b"\t", 1)
+            mode, oid, stage = info.split()
+            path = raw_path.decode()
+            if mode not in (b"100644", b"100755") or stage != b"0" or path not in RELEASE_FILES:
+                raise PrivacyError("Unreviewed path, link or conflict in index.")
+            if int(git("cat-file", "-s", oid.decode())) > MEMBER_LIMIT:
+                raise PrivacyError("Staged file exceeds review limit.")
+            entries[path] = git("cat-file", "blob", oid.decode())
+        scan_files(entries, denylist)
+        return len(entries)
+    except (subprocess.CalledProcessError, UnicodeError) as error:
+        raise PrivacyError("Unable to read Git index.") from error
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--denylist", type=Path, help="Local UTF-8 file with one private term per line.")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("index", help="Scan the complete Git index before committing.")
     pack = commands.add_parser("pack", help="Build and verify a release ZIP from reviewed files.")
     pack.add_argument("source", type=Path)
     pack.add_argument("archive", type=Path)
@@ -185,6 +219,9 @@ def main():
         if args.denylist:
             denylist = tuple(term.strip() for term in args.denylist.read_text(
                 encoding="utf-8-sig").splitlines() if term.strip())
+        if args.command == "index":
+            print(f"PASS: checked {scan_index(denylist)} staged files.")
+            return 0
         if args.command == "pack":
             data = zip_bytes(source_entries(args.source))
             count = verify(data, denylist)
