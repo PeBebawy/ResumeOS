@@ -1,0 +1,41 @@
+name: Publish ResumeOS 1.2.0
+on:
+  push:
+    branches: [release/resumeos-1.2.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'PeBebawy/ResumeOS' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the reviewed source and both assets
+        run: |
+          set -eu
+          git init -q
+          git fetch --depth=2 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach b08a774041bd8f59661b7ad4a57f635cba12585c
+          test "$(git rev-parse HEAD)" = "b08a774041bd8f59661b7ad4a57f635cba12585c"
+          python3 -B -m unittest discover -s tests
+          python3 -B -m resumeos.privacy pack . ResumeOS-v1.2.0.zip
+          echo 'a0c214268f3c96e03288079f1011ef7ea490a025ffd0aad6fb949591a866fb59  ResumeOS-v1.2.0.zip' | sha256sum --check
+          echo '72fc3f5c7ff891a9f672143b643e1c0b0adff14b522c4534ae3ecf986077f076  ResumeOS_AI_Assistant.md' | sha256sum --check
+      - name: Release the guide and optional toolkit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create v1.2.0 ResumeOS_AI_Assistant.md ResumeOS-v1.2.0.zip --repo "$GITHUB_REPOSITORY" \
+            --target b08a774041bd8f59661b7ad4a57f635cba12585c --latest \
+            --title "ResumeOS v1.2.0 – Start in your AI chat" \
+            --notes-file - <<'NOTES'
+          ## Start here
+          1. [Download the AI guide](https://github.com/PeBebawy/ResumeOS/releases/download/v1.2.0/ResumeOS_AI_Assistant.md) or [copy its text](https://github.com/PeBebawy/ResumeOS/blob/v1.2.0/ResumeOS_AI_Assistant.md).
+          2. Attach the guide or paste it into a fresh AI chat.
+          3. Type **Start ResumeOS** in your preferred language.
+
+          Start with a CV, a job ad or just your goal. Ask for help with applications, salary discussions and interviews. Say **Save my progress** to create a private checkpoint. Share only the blank guide with friends.
+
+          The ZIP is optional and contains the Python toolkit. Features such as live job search depend on your AI service.
+          NOTES
